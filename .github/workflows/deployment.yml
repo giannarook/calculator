@@ -12,9 +12,9 @@ permissions :
 jobs :
   build - deployment - artefacts :
     if : >-
-      github . event . workflow_run . conclusion == ’ success ’ &&
-      github . event . workflow_run . event == ’push ’
-    runs - on : ubuntu -24.04
+      github . event . workflow_run . conclusion == ’success’ &&
+      github . event . workflow_run . event == ’push’
+    runs - on : ubuntu-24.04
 
     steps :
       - name : Check out the released commit
