@@ -26,28 +26,28 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missinsg requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
+- Requirement and retained test: [R5, test_batch_calculator.py/test_process_calculation]
 - Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Before/fix commits: [28014ca1021ea77dd67e5a4fe5cffd2df56a1992/a9810b5000c6382c7f13c5fcaf56644ce17492ab]
+- Failing/passing local runs: [python3 -m pytest, outcome/logs in evidence/]
+- Failing/passing CI runs: [CI URL: , CI log and PR docs in evidence/]
+- CI diagnosis: [ci.yml workflow automatically ran the test, ubuntu, install the test tools and run the tests, failed step was in test_batch_calculator at line 11 (pic of logs in evidence/)]
+- Cause and implementation fix: [In the code with the failing test, my test_batch_calculator was testing the process_calculation function with "DIVIDE_BY_ZERO" as the error, rather than the actual "DIVISION_BY_ZERO." I didn't test before committing and when the CI failed with the error message I quickly fixed it and pushed it with the new change in a commit.]
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: [h-drive/calculator, ./check.sh, runs automatically after a commit is pushed]
+- Prerequisites and hook installation: [calculator/.git/hooks/pre-commit holds the run path for the script (#!/bin/sh ./check.sh]
+- Blocked commit attempt: [added the test_calculator.py then committed with a short message (I changed one of the values for the test_divide function for it to fail), pre-commit hash: a9810b5000c6382c7f13c5fcaf56644ce17492ab]
+- Permitted commit after the fix: [git add _ and git commit -m "" with a passing test, hash: f4116a161cbc251fa93d34ecdfd99e59f2cefced]
+- Hook limitations and independent CI checks: [Hooks give early feedback so they cannot show the full picture as code could be passed through the hooks causing an error in the CI checks. The CI checks are unavoidable so they are a foolproof method of testing.]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: [python3 batch_runner.py data/mixed.csv mixed-results.csv, evidence photo of terminal output in evidence folder]
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
