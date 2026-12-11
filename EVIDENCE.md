@@ -48,10 +48,10 @@ commit attempt has no new commit hash; identify its base commit and changes.
 ## 4. Native and container batch runs
 
 - Native normal/mixed runs: [python3 batch_runner.py data/mixed.csv mixed-results.csv, evidence photo of terminal output in evidence folder]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Container build/run commands and image tag: [docker build -t batch-calculator:v1, docker run --rm -v "$(pwd)":/work batch-calculator:v1 python3 batch_runner.py /work/data/normal.csv /work/results.csv]
+- Input/output transfer: [-v allows my calculator folder to be accessible in the container and when results.csv is accessed, it is only linked so when the container is deleted the file stays on my system. In the Dockerfile, I have copied all the python calculator files.]
+- Mixed-run interpretation: []
+- Python version and Docker environment: [python 3.11, podman version 4.9.3]
 
 ## 5. Container checks in CI during development
 

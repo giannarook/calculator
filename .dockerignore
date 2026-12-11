@@ -1,4 +1,10 @@
 .git
+.gitignore
 .__pycache__/
-.venv
+.pytest_cache/
+evidence/
+results.csv
+mixed-results.csv
+.venv/
+venv/
 *.pyc
