@@ -27,10 +27,10 @@ Plan this before fixing the chosen missinsg requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [R5, test_batch_calculator.py/test_process_calculation]
-- Expected result and actual failure: [your explanation]
+- Expected result and actual failure: [Expected test_batch_calculator to run with no issues, got an AssertionError]
 - Before/fix commits: [28014ca1021ea77dd67e5a4fe5cffd2df56a1992/a9810b5000c6382c7f13c5fcaf56644ce17492ab]
 - Failing/passing local runs: [python3 -m pytest, outcome/logs in evidence/]
-- Failing/passing CI runs: [CI URL: , CI log and PR docs in evidence/]
+- Failing/passing CI runs: [CI URL: https://github.com/giannarook/calculator/actions/runs/48357331142/job/148494050008#step:5:71, CI log and PR docs in evidence/]
 - CI diagnosis: [ci.yml workflow automatically ran the test, ubuntu, install the test tools and run the tests, failed step was in test_batch_calculator at line 11 (pic of logs in evidence/)]
 - Cause and implementation fix: [In the code with the failing test, my test_batch_calculator was testing the process_calculation function with "DIVIDE_BY_ZERO" as the error, rather than the actual "DIVISION_BY_ZERO." I didn't test before committing and when the CI failed with the error message I quickly fixed it and pushed it with the new change in a commit.]
 
@@ -48,17 +48,17 @@ commit attempt has no new commit hash; identify its base commit and changes.
 ## 4. Native and container batch runs
 
 - Native normal/mixed runs: [python3 batch_runner.py data/mixed.csv mixed-results.csv, evidence photo of terminal output in evidence folder]
-- Container build/run commands and image tag: [docker build -t batch-calculator:v1, docker run --rm -v "$(pwd)":/work batch-calculator:v1 python3 batch_runner.py /work/data/normal.csv /work/results.csv]
+- Container build/run commands and image tag: [docker build -t calculator:ci ., docker run --rm -v "$(pwd)":/work calculator:ci python3 batch_runner.py /work/data/normal.csv /work/results.csv]
 - Input/output transfer: [-v allows my calculator folder to be accessible in the container and when results.csv is accessed, it is only linked so when the container is deleted the file stays on my system. In the Dockerfile, I have copied all the python calculator files.]
-- Mixed-run interpretation: []
+- Mixed-run interpretation: [The mixed run records 4 errors, two invalid number, one unknown operation, and one division by zero. Specifically, the DIVISION_BY_ZERO error is produced because that specific case contains a zero for the second input, causing a divison error.]
 - Python version and Docker environment: [python 3.11, podman version 4.9.3]
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: [4636705fb8e90aaa0012fe26581732de7f2be7bc, CI URL: https://github.com/giannarook/calculator/actions/runs/48849334633/job/150210229352, and saved file in evidence/]
+- Test gate, image build and smoke-test outcomes: [All CI Jobs passed: check.sh, docker build -t calculator:ci, and the container smoke-test (smoke.sh)]
+- Smoke fixture and expected-output check: [smoke.sh, smoke/smoke-input.csv, smoke/smoke-result.csv were all added. Both CSV files mimic the original files in data/ (normal, mixed and their respective results); smoke.sh runs batch_runner in the calculator:ci container and compares the generated results from the batch_runner with the predetermined results I wrote (smoke/smoke-results.csv) using diff]
+- Failure handling: [Because Github Actions run sequentially, if any of the jobs before docker build runs the test fails immediately and produces an error message at the specific step it fails on. Before I got my passing CI, my smoke.sh script contained a couple of directory mistakes causing the CI Job to fail.]
 
 ## 6. Reproduction notes
 
